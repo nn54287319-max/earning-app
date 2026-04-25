@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <div class="card">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username"><br><br>
+    <input type="password" id="password" placeholder="Password"><br><br>
+    
+    <button onclick="login()">Login</button>
+    <br><br>
+    <button onclick="register()">Register</button>
+  </div>
+</div>
+
+<script>
+const API = "https://your-backend-url.onrender.com/api";
+
+async function login(){
+  const username = document.getElementById("username").value;
+  const password = document.getElementById("password").value;
+
+  const res = await fetch(API + "/auth/login", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({username, password})
+  });
+
+  const data = await res.json();
+
+  if(data){
+    localStorage.setItem("user", JSON.stringify(data));
+    window.location = "dashboard.html";
+  } else {
+    alert("Login failed");
+  }
+}
+
+async function register(){
+  const username = document.getElementById("username").value;
+  const password = document.getElementById("password").value;
+
+  await fetch(API + "/auth/register", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({username, password})
+  });
+
+  alert("Registered সফল! এখন login করো");
+}
+</script>
+
+</body>
+</html>
